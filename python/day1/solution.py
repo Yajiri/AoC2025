@@ -17,12 +17,12 @@ def count_stops(file_path):
             move_steps = int(command[1:])
 
             if direction == "L":
-                startpoint = (startpoint + move_steps) % 100
+                startpoint = (startpoint - move_steps) % 100
                 if startpoint == 0:
                     x += 1
 
             if direction == "R":
-                startpoint = (startpoint - move_steps) % 100
+                startpoint = (startpoint + move_steps) % 100
                 if startpoint == 0:
                     x += 1
 
