@@ -48,4 +48,4 @@ def count_passes(file_path):
 
 if __name__ == "__main__":
     file = Path(__file__).parent / ".." / "inputs" / "input1.txt"
-    print("Stopped at 0", count_passes(file), "times")
+    print("Passed 0", count_passes(file), "times")
