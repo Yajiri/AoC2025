@@ -2,7 +2,7 @@
 from pathlib import Path
 
 
-def count_stops(file_path):
+def count_passes(file_path):
     startpoint = 50
     hits = 0
 
@@ -48,4 +48,4 @@ def count_stops(file_path):
 
 if __name__ == "__main__":
     file = Path(__file__).parent / ".." / "inputs" / "input1.txt"
-    print("Stopped at 0", count_stops(file), "times")
+    print("Stopped at 0", count_passes(file), "times")
