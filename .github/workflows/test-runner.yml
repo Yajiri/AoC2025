@@ -10,10 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
+      #This is required since I can't set it locally in order to keep it (working in a windows env)
       - name: Make script executable
         run: chmod +x run_tests.sh
 
