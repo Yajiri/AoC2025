@@ -1,6 +1,6 @@
 from pathlib import Path
 
-def invalid_ids(file):
+def invalid_ids_partitioned(file):
     with open(file, "r") as f:
         line = f.read().strip()
 
@@ -23,9 +23,9 @@ def invalid_ids(file):
                 if pattern * parts == s:
                     invalidNumberValue += n
                     break
-                
+
     return invalidNumberValue
 
 if __name__ == "__main__":
     file = Path(__file__).parent / ".." / "inputs" / "input2.txt"
-    print("The total sum of all are:", invalid_ids(file))
+    print("The total sum of all are:", invalid_ids_partitioned(file))
