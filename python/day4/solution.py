@@ -36,5 +36,5 @@ def remove_paper(file):
     return count
 
 if __name__ == "__main__":
-    file = file = Path(__file__).parent / ".." / "inputs" / "input4.txt"
+    file = Path(__file__).parent / ".." / "inputs" / "input4.txt"
     print(remove_paper(file), "can be removed")
