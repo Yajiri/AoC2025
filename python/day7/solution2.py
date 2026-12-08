@@ -1,7 +1,6 @@
 from pathlib import Path
 from collections import defaultdict
 
-
 def timelines(file):
     grid = []
     with open(file, "r") as f:
@@ -10,7 +9,6 @@ def timelines(file):
 
     rows = len(grid)
     cols = len(grid[0])
-
     ways = defaultdict(int)
 
     # Find S
@@ -20,7 +18,6 @@ def timelines(file):
             break
 
     for r in range(1, rows - 1):
-
         current = [
             (col, count)
             for (row, col), count in ways.items()
@@ -28,7 +25,6 @@ def timelines(file):
         ]
 
         for c, count in current:
-
             # Split
             if grid[r + 1][c] == '^':
                 if c > 0:
@@ -46,9 +42,6 @@ def timelines(file):
     )
     return answer
 
-
 if __name__ == "__main__":
-
     file = Path(__file__).parent / ".." / "inputs" / "input7.txt"
-
     print("Possible paths:", timelines(file))
