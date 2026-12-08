@@ -14,11 +14,8 @@ def beam_splitter(file):
 
     for i in range(cols):
         if grid[0][i] == 'S':
-            #print("S can be found at (0,", i, ")", sep="")
 
             grid[1][i] = '|'
-
-            #print("".join(grid[1]))
 
     for r in range(rows - 1):
         for c in range(cols):
