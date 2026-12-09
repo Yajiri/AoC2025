@@ -54,9 +54,6 @@ def main_2(file):
         for line in f:
             grid.append(line.strip())
 
-    start_point = "svr"
-    root = Node(start_point)
-
     graph = {}
 
     for line in grid:
