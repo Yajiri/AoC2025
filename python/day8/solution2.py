@@ -1,6 +1,5 @@
 from pathlib import Path
 
-
 def last_junction_boxes(file):
     points = []
 
@@ -73,7 +72,6 @@ def last_junction_boxes(file):
                 print(points[a], points[b])
 
                 return x1 * x2
-
 
 if __name__ == "__main__":
     file = Path(__file__).parent / ".." / "inputs" / "input8.txt"
