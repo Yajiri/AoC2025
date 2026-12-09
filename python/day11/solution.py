@@ -52,7 +52,7 @@ def main(file):
     for line in grid:
         parts = line.split(":")
         if len(parts) != 2:
-                    print("Invlaid line: ", line)
+                    print("Invalid line: ", line)
                     continue
         from_node = parts[0]
 
