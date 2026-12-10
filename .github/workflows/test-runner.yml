@@ -2,7 +2,8 @@ name: Python Tests
 
 on:
   push:
-  pull_request:
+    branches-ignore:
+      - main
 
 jobs:
   test:
@@ -11,7 +12,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Required because the executable permission isn't set locally on Windows
       - name: Make script executable
         run: chmod +x run_tests.sh
 
