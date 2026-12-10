@@ -5,7 +5,7 @@ def largest_12_numbers(file):
     total = 0
     with open(file, "r") as f:
         for line in f:
-            stringOfCode =      line.strip()
+            stringOfCode = line.strip()
 
             if not stringOfCode:
                 continue
