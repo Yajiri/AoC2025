@@ -13,7 +13,11 @@ docker run --rm \
     -w /workspace \
     python-env \
     bash -c '
-        set -e
+    set -e
+    
+    echo "::group::Check Python formatting"
+    ruff format --check python/
+    echo "::endgroup::"
 
         for dir in python/day*/; do
             if [ -f "${dir}test_solution.py" ]; then

@@ -1,5 +1,6 @@
 from pathlib import Path
 
+
 def junction_boxes(file):
     points = []
 
@@ -17,7 +18,7 @@ def junction_boxes(file):
 
         return dx * dx + dy * dy + dz * dz
 
-    best_dist = float('inf')
+    best_dist = float("inf")
     best_pair = None
 
     pairs = []
@@ -27,24 +28,24 @@ def junction_boxes(file):
             d = dist2(points[i], points[j])
             pairs.append((d, i, j))
 
-    #Sorts by distance
+    # Sorts by distance
     pairs.sort()
 
-    #Saves the 10 shortest
+    # Saves the 10 shortest
     shortest_10 = pairs[:1000]
 
-    #print("The 10 shortest connections: ")
-    #for d, a, b in shortest_10:
-        #print(points[a], "<->", points[b], "distance² =", d)
+    # print("The 10 shortest connections: ")
+    # for d, a, b in shortest_10:
+    # print(points[a], "<->", points[b], "distance² =", d)
 
-    #Graph
+    # Graph
     graph = {i: [] for i in range(len(points))}
 
     for d, a, b in shortest_10:
         graph[a].append(b)
         graph[b].append(a)
 
-    #find connected components
+    # find connected components
     visited = set()
     sizes = []
 
@@ -72,11 +73,12 @@ def junction_boxes(file):
 
     sizes.sort(reverse=True)
 
-    #print("\nCircuit sizes:", sizes)
+    # print("\nCircuit sizes:", sizes)
 
     answer = sizes[0] * sizes[1] * sizes[2]
 
     return answer
+
 
 if __name__ == "__main__":
     file = Path(__file__).parent / ".." / "inputs" / "input8.txt"

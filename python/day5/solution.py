@@ -1,5 +1,6 @@
 from pathlib import Path
 
+
 def fresh_items(file):
     ranges = []
     numbers = []
@@ -11,7 +12,7 @@ def fresh_items(file):
         for line in f:
             line = line.strip()
 
-            if not line: 
+            if not line:
                 reading_ranges = False
                 continue
 
@@ -30,7 +31,8 @@ def fresh_items(file):
                     break
 
         return numberOfFreshItems
-    
+
+
 if __name__ == "__main__":
     file = file = Path(__file__).parent / ".." / "inputs" / "input5.txt"
     print("The total amount of fresh items are:", fresh_items(file))

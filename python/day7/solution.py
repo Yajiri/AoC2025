@@ -1,5 +1,6 @@
 from pathlib import Path
 
+
 def beam_splitter(file):
     grid = []
 
@@ -13,23 +14,23 @@ def beam_splitter(file):
     count = 0
 
     for i in range(cols):
-        if grid[0][i] == 'S':
-
-            grid[1][i] = '|'
+        if grid[0][i] == "S":
+            grid[1][i] = "|"
 
     for r in range(rows - 1):
         for c in range(cols):
-            if grid[r][c] == '|':
-                if grid[r+1][c] =='^':
+            if grid[r][c] == "|":
+                if grid[r + 1][c] == "^":
                     if c > 0:
-                        grid[r+1][c-1] = '|'
+                        grid[r + 1][c - 1] = "|"
                     if c + 1 < cols:
-                        grid[r+1][c+1] = '|'
+                        grid[r + 1][c + 1] = "|"
                     count += 1
                     continue
-                elif grid[r+1][c] == '.':
-                    grid[r+1][c] = '|'
+                elif grid[r + 1][c] == ".":
+                    grid[r + 1][c] = "|"
     return count
+
 
 if __name__ == "__main__":
     file = file = Path(__file__).parent / ".." / "inputs" / "input7.txt"

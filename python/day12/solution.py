@@ -3,34 +3,37 @@ from datetime import timedelta
 import time
 from pathlib import Path
 
+
 @dataclass
 class Puzzle:
-        width: int
-        height: int
-        requirements: list[int]
+    width: int
+    height: int
+    requirements: list[int]
+
 
 @dataclass
 class ParsedInput:
-        nets: list
-        puzzles: list[Puzzle]
+    nets: list
+    puzzles: list[Puzzle]
+
 
 Net = list[list[str]]
 Board = list[list[int]]
 
 
 def all_counts_zero(counts):
-    return all(c == 0 for c in counts) 
+    return all(c == 0 for c in counts)
 
-    
+
 def rotate_90(net):
     h = len(net)
     w = len(net[0])
 
-    rotated = [['.' for _ in range(h)] for _ in range(w)]
+    rotated = [["." for _ in range(h)] for _ in range(w)]
     for y in range(h):
         for x in range(w):
             rotated[x][h - 1 - y] = net[y][x]
-    return rotated    
+    return rotated
 
 
 def generate_rotations(net):
@@ -47,18 +50,20 @@ def generate_rotations(net):
         current = rotate_90(current)
     return forms
 
+
 def net_area(net):
     area = 0
     for row in net:
         for c in row:
-            if c == '#':
+            if c == "#":
                 area += 1
-    return area     
-   
+    return area
+
+
 def fits(board, net, start_x, start_y):
     for y in range(len(net)):
         for x in range(len(net[0])):
-            if net[y][x] != '#':
+            if net[y][x] != "#":
                 continue
             board_x = start_x + x
             board_y = start_y + y
@@ -67,20 +72,22 @@ def fits(board, net, start_x, start_y):
                 return False
             if board[board_y][board_x] > 0:
                 return False
-    return True        
+    return True
+
 
 def place_piece(board, net, start_x, start_y):
     for y in range(len(net)):
         for x in range(len(net[0])):
-            if net[y][x] == '#':
+            if net[y][x] == "#":
                 board[start_y + y][start_x + x] += 1
 
 
 def remove_piece(board, net, start_x, start_y):
     for y in range(len(net)):
         for x in range(len(net[0])):
-            if net[y][x] == '#':
+            if net[y][x] == "#":
                 board[start_y + y][start_x + x] -= 1
+
 
 def solve(board, nets_with_rotations, counts, nodes_explored, node_limit):
     if nodes_explored[0] > node_limit:
@@ -101,16 +108,19 @@ def solve(board, nets_with_rotations, counts, nodes_explored, node_limit):
                     place_piece(board, net, x, y)
                     counts[piece_index] -= 1
 
-                    if solve(board, nets_with_rotations, counts, nodes_explored, node_limit):
+                    if solve(
+                        board, nets_with_rotations, counts, nodes_explored, node_limit
+                    ):
                         return True
                     counts[piece_index] += 1
                     remove_piece(board, net, x, y)
     return False
 
+
 def parse_input(file):
     nets = []
     puzzles = []
-    
+
     with open(file, "r") as f:
         lines = [line.rstrip("\n") for line in f]
     i = 0
@@ -125,7 +135,7 @@ def parse_input(file):
             i += 1
 
             while i < len(lines):
-                next_line  = lines[i].strip()
+                next_line = lines[i].strip()
 
                 if not next_line:
                     i += 1
@@ -138,28 +148,26 @@ def parse_input(file):
                     break
             if net:
                 nets.append(net)
-            continue 
+            continue
 
         colon_pos = line.find(":")
 
         if colon_pos != -1:
             dims_part = line[:colon_pos].strip()
-            rest = line[colon_pos + 1:].strip()
+            rest = line[colon_pos + 1 :].strip()
             x_pos = dims_part.find("x")
             if x_pos != -1:
                 try:
                     width = int(dims_part[:x_pos].strip())
-                    height = int(dims_part[x_pos + 1:].strip())
+                    height = int(dims_part[x_pos + 1 :].strip())
 
-                    requirements = [
-                        int(part)
-                        for part in rest.split()
-                    ]
+                    requirements = [int(part) for part in rest.split()]
                     puzzles.append(Puzzle(width, height, requirements))
                 except ValueError:
                     print("Malformed puzzle line")
         i += 1
     return ParsedInput(nets, puzzles)
+
 
 def main(file):
     counter = 0
@@ -176,15 +184,9 @@ def main(file):
         print("There are no puzzles in the input")
         return
 
-    nets_with_rotations = [
-        generate_rotations(net)
-        for net in nets
-    ]
+    nets_with_rotations = [generate_rotations(net) for net in nets]
 
-    net_areas = [
-        net_area(net)
-        for net in nets
-    ]
+    net_areas = [net_area(net) for net in nets]
 
     node_limit = 55_000_000
     time_limit = timedelta(seconds=10)
@@ -224,23 +226,14 @@ def main(file):
             # print()
             continue
 
-        board = [
-            [0] * puzzle.width
-            for _ in range(puzzle.height)
-        ]
+        board = [[0] * puzzle.width for _ in range(puzzle.height)]
 
         counts = puzzle.requirements.copy()
         nodes_explored = [0]
 
         start = time.time()
 
-        solved = solve(
-            board,
-            nets_with_rotations,
-            counts,
-            nodes_explored,
-            node_limit
-        )
+        solved = solve(board, nets_with_rotations, counts, nodes_explored, node_limit)
 
         elapsed_seconds = time.time() - start
         elapsed = timedelta(seconds=elapsed_seconds)
@@ -292,7 +285,7 @@ def main(file):
 
     return counter
 
-if __name__  == "__main__":
+
+if __name__ == "__main__":
     file = Path(__file__).parent.parent / "inputs" / "input12.txt"
     print(f"Total amount of solved puzzles:", main(file))
-            

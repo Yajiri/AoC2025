@@ -1,5 +1,6 @@
 from pathlib import Path
 
+
 def trash_compactor(file):
     numbers = []
     operators = []
@@ -15,32 +16,32 @@ def trash_compactor(file):
     for line in lines[:-1]:
         numbers.append([int(num) for num in line.split()])
 
-
     for col in range(len(operators)):
-        if operators[col] == '*':
+        if operators[col] == "*":
             result = 1
 
             for row in numbers:
                 result *= row[col]
 
-        if operators[col] == '+':
+        if operators[col] == "+":
             result = 0
             for row in numbers:
                 result += row[col]
 
-        if operators[col] == '-':
+        if operators[col] == "-":
             result = numbers[0][col]
             for row in numbers[1:]:
                 result -= row[col]
 
-        if operators[col] == '/':
+        if operators[col] == "/":
             result = numbers[0][col]
             for row in numbers[1:]:
                 result /= row[col]
-            
+
         finalResult += result
-    
+
     return finalResult
+
 
 if __name__ == "__main__":
     file = file = Path(__file__).parent / ".." / "inputs" / "input6.txt"

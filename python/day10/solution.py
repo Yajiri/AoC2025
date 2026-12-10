@@ -1,6 +1,7 @@
 from pathlib import Path
 import re
 
+
 def matches(a, b):
     if len(a) != len(b):
         return False
@@ -9,9 +10,10 @@ def matches(a, b):
             return False
     return True
 
+
 def solve_and_return_best(target, buttons):
-    best = float('inf')
-    combinations = 1 << len(buttons)  
+    best = float("inf")
+    combinations = 1 << len(buttons)
 
     for mask in range(combinations):
         state = [0] * len(target)
@@ -28,6 +30,7 @@ def solve_and_return_best(target, buttons):
 
     return best
 
+
 def main(file):
 
     targets = []
@@ -42,20 +45,14 @@ def main(file):
             if not target_match:
                 continue
 
-            target = [
-                1 if c == "#" else 0
-                for c in target_match.group(1)
-            ]
+            target = [1 if c == "#" else 0 for c in target_match.group(1)]
 
             targets.append(target)
 
             buttons = []
 
             for button_text in re.findall(r"\((.*?)\)", line):
-                button = [
-                    int(x)
-                    for x in button_text.split(",")
-                ]
+                button = [int(x) for x in button_text.split(",")]
                 buttons.append(button)
             all_buttons.append(buttons)
 
@@ -63,10 +60,11 @@ def main(file):
 
     for i in range(len(targets)):
         best = solve_and_return_best(targets[i], all_buttons[i])
-        #print("Machine", i + 1, "requires", best, "presses")
+        # print("Machine", i + 1, "requires", best, "presses")
         total_value += best
 
     return total_value
+
 
 if __name__ == "__main__":
     file = Path(__file__).parent.parent / "inputs" / "input10.txt"

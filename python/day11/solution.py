@@ -1,10 +1,12 @@
 from pathlib import Path
 
+
 class Node:
     def __init__(self, name, parent=None):
         self.name = name
         self.parent = parent
         self.children = []
+
 
 def exists_in_parents(current, target):
     while current is not None:
@@ -12,6 +14,7 @@ def exists_in_parents(current, target):
             return True
         current = current.parent
     return False
+
 
 def search(current, graph):
     moves = graph.get(current.name)
@@ -24,10 +27,12 @@ def search(current, graph):
         current.children.append(child)
         search(child, graph)
 
+
 def print_tree(node, depth):
     print(" " * depth + node.name)
     for child in node.children:
         print_tree(child, depth + 1)
+
 
 def count_paths(node):
     if node.name == "out":
@@ -36,6 +41,7 @@ def count_paths(node):
     for child in node.children:
         paths += count_paths(child)
     return paths
+
 
 def main(file):
     grid = []
@@ -52,8 +58,8 @@ def main(file):
     for line in grid:
         parts = line.split(":")
         if len(parts) != 2:
-                    print("Invalid line: ", line)
-                    continue
+            print("Invalid line: ", line)
+            continue
         from_node = parts[0]
 
         moves = []
@@ -61,8 +67,9 @@ def main(file):
             moves.append(move)
         graph[from_node] = moves
     search(root, graph)
-    #print_tree(root, 0)
+    # print_tree(root, 0)
     return count_paths(root)
+
 
 if __name__ == "__main__":
     file = Path(__file__).parent.parent / "inputs" / "input11.txt"

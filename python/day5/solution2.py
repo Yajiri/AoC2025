@@ -1,5 +1,6 @@
 from pathlib import Path
 
+
 def fresh_span(file):
     ranges = []
 
@@ -9,7 +10,7 @@ def fresh_span(file):
         for line in f:
             line = line.strip()
 
-            if not line: 
+            if not line:
                 break
 
             start, end = map(int, line.split("-"))
@@ -28,7 +29,7 @@ def fresh_span(file):
                 if start <= last_end + 1:
                     merged[-1] = (last_start, max(last_end, end))
                 else:
-                    merged.append((start,end))
+                    merged.append((start, end))
 
             fresh_items = 0
 
@@ -36,7 +37,8 @@ def fresh_span(file):
                 fresh_items += end - start + 1
 
         return fresh_items
-    
+
+
 if __name__ == "__main__":
     file = file = Path(__file__).parent / ".." / "inputs" / "input5.txt"
     print("The total amount of fresh items are:", fresh_span(file))
