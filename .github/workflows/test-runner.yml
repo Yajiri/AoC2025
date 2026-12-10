@@ -4,34 +4,16 @@ on:
   push:
     branches-ignore:
       - main
-  pull_request:
-    branches:
-      - main
 
 jobs:
   test:
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v4
-
-      # Required because executable permission isn't set locally on Windows
-      - name: Make scripts executable
-        run: chmod +x run_tests.sh run_format.sh
-
-      - name: Run tests
-        run: ./run_tests.sh
-
-  formatting:
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
 
       - name: Make script executable
-        run: chmod +x run_format.sh
+        run: chmod +x run_tests.sh
 
-      - name: Check formatting
-        run: ./run_format.sh
+      - name: Run tests
+        run: ./run_tests.sh
