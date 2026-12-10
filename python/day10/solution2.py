@@ -1,4 +1,6 @@
 from pathlib import Path
+import numpy as np
+from scipy.optimize import milp, LinearConstraint, Bounds
 import re
 
 
@@ -12,26 +14,35 @@ def matches(a, b):
 
 
 def solve_and_return_best(target, buttons):
-    best = float("inf")
-    combinations = 1 << len(buttons)
+    num_buttons = len(buttons)
+    num_counters = len(target)
 
-    for mask in range(combinations):
-        state = [0] * len(target)
-        presses = 0
+    matrix = np.zeros((num_counters, num_buttons))
 
-        for button in range(len(buttons)):
-            if mask & (1 << button):
-                presses += 1
-                for light in buttons[button]:
-                    state[light] ^= 1
+    for button_index, button in enumerate(buttons):
+        for counter in button:
+            matrix[counter][button_index] = 1
 
-        if matches(state, target):
-            best = min(best, presses)
+    objective = np.ones(num_buttons)
 
-    return best
+    constraints = LinearConstraint(matrix, target, target)
+
+    bounds = Bounds(np.zeros(num_buttons), np.full(num_buttons, np.inf))
+
+    result = milp(
+        c=objective,
+        integrality=np.ones(num_buttons),
+        bounds=bounds,
+        constraints=constraints,
+    )
+
+    if not result.success:
+        raise ValueError(f"No solution found: {result.message}")
+
+    return int(round(result.fun))
 
 
-def main(file):
+def main2(file):
 
     targets = []
     all_buttons = []
@@ -40,12 +51,12 @@ def main(file):
         for line in f:
             line = line.strip()
 
-            target_match = re.search(r"\[([.#]+)\]", line)
+            target_match = re.search(r"\{([\d,]+)\}", line)
 
             if not target_match:
                 continue
 
-            target = [1 if c == "#" else 0 for c in target_match.group(1)]
+            target = [int(x) for x in target_match.group(1).split(",")]
 
             targets.append(target)
 
@@ -68,5 +79,5 @@ def main(file):
 
 if __name__ == "__main__":
     file = Path(__file__).parent.parent / "inputs" / "input10.txt"
-    main(file)
-    print(f"Total value (sum of all best presses) = {main(file)}")
+    main2(file)
+    print(f"Total value (sum of all best presses) = {main2(file)}")
