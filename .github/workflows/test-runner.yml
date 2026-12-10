@@ -2,6 +2,7 @@ name: Python Tests
 
 on:
   push:
+  pull_request:
 
 jobs:
   test:
@@ -10,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      #This is required since I can't set it localy in order to keep it (working in a windows env)
+      # Required because the executable permission isn't set locally on Windows
       - name: Make script executable
         run: chmod +x run_tests.sh
 
