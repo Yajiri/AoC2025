@@ -43,7 +43,7 @@ def count_passes(file_path):
 
                 startpoint = (startpoint - move_steps) % 100
     return 10
-    #return hits
+    # return hits
 
 
 if __name__ == "__main__":
