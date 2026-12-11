@@ -65,3 +65,9 @@ It should return something similar to:
 
 The solution is to run: 
 <pre><code>Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass</code></pre>
+
+<h2> ㊗️ Formatting ㊗️</h2>
+This entire code is formatted in according to the ruff format. You can check if you follow it by running:
+<pre><code>docker run --rm -v "${PWD}:/workspace" python-env ruff format --check .</code></pre>
+And then you can let it automatically fix it in accordance with the formatting by itself:
+<pre><code>docker run --rm -v "${PWD}:/workspace" python-env ruff format .</code></pre>
